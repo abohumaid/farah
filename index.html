@@ -75,8 +75,21 @@
 
     html.lock,
     html.lock body {
-      overflow: hidden;
+      overflow: hidden !important;
       height: 100%
+    }
+
+    html:not(.lock) {
+      overflow-x: hidden;
+      overflow-y: auto;
+      height: auto;
+      touch-action: pan-y pinch-zoom
+    }
+
+    html:not(.lock) body {
+      overflow: visible;
+      height: auto;
+      touch-action: pan-y pinch-zoom
     }
 
     .off {
@@ -975,6 +988,19 @@
   <script>if (!(window.WEDDING_CONFIG || {}).autoOpen) document.documentElement.classList.add('lock');</script>
   <div id="root">
     <script>
+      window.__fcUnlockScroll = function () {
+        var d = document.documentElement, b = document.body;
+        d.classList.remove('lock');
+        d.style.overflow = '';
+        d.style.overflowY = 'auto';
+        d.style.height = 'auto';
+        if (b) {
+          b.classList.remove('lock');
+          b.style.overflow = '';
+          b.style.overflowY = '';
+          b.style.height = 'auto';
+        }
+      };
       window.__fcOpenCover = function () {
         var cv = document.getElementById('fcCover');
         if (!cv || cv.dataset.opened) return;
@@ -987,14 +1013,15 @@
         setTimeout(function () { cv.classList.add('flap-back'); }, 780);
         setTimeout(function () { cv.classList.add('card-out'); }, 850);
         setTimeout(function () {
+          cv.style.pointerEvents = 'none';
           cv.classList.add('fade');
-          document.documentElement.classList.remove('lock');
+          window.__fcUnlockScroll();
           var h = document.getElementById('fcHero');
           if (h) h.classList.add('go');
           var m = document.getElementById('fcMus');
           if (m) m.classList.add('on');
           document.querySelectorAll('.rv,.rvf,.rvs,.rvx').forEach(function (el) { el.classList.add('in'); });
-          setTimeout(function () { if (cv.parentNode) cv.parentNode.removeChild(cv); }, 1150);
+          setTimeout(function () { cv.style.display = 'none'; if (cv.parentNode) cv.parentNode.removeChild(cv); }, 1150);
         }, 2650);
       };
     </script>
@@ -1103,4 +1130,22 @@
           <div class="flex items-center justify-center gap-4 my-6 md:my-8 hf" style="--d:.8s" data-elem-id="fc154"><span
               class="h-px bg-white/50 w-12 md:w-20"></span><span class="text-gold text-lg drop-shadow-md">✦</span><span
               class="h-px bg-white/50 w-12 md:w-20"></span></div>
-          <p class="text-base md:text-lg f
+          <p class="text-base md:text-lg font-display tracking-wider text-white/90 italic drop-shadow-md ha"
+            style="--d:1s" data-f="dateLong" data-wda-live="1" data-elem-id="fc6">2 January 2027</p>
+        </div><button type="button" id="fcToRsvp" data-wda-row="button" data-elem-id="fc134"
+          class="absolute bottom-8 inset-x-0 z-10 flex flex-col items-center gap-2 text-center text-white hover:text-white/80 transition-colors cursor-pointer hf"
+          style="--d:1.4s"><span class="text-xs tracking-[0.3em] uppercase font-body" data-elem-id="fc7">Confirm your
+            attendance</span>
+          <div class="fc-bob"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"
+              fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+              class="lucide lucide-chevron-down w-5 h-5">
+              <path d="m6 9 6 6 6-6"></path>
+            </svg></div>
+        </button>
+      </section>
+
+      <div data-section="countdown">
+        <section id="countdown" class="section-padding bg-countdown">
+          <div class="max-w-4xl mx-auto text-center">
+            <h2 class="font-script text-4xl md:text-5xl text-white mb-2 rv" data-elem-id="fc8">Countdown</h2>
+            <p class="text-white/70 text-lg font-body tracking-wide m
