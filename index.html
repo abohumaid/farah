@@ -189,6 +189,8 @@
       inset: 0;
       z-index: 50;
       cursor: pointer;
+      pointer-events: auto;
+      touch-action: manipulation;
       background: linear-gradient(155deg, #fdf4f6 0%, #fae9ed 55%, #f5dce2 100%);
       overflow: hidden;
       opacity: 1;
@@ -216,7 +218,12 @@
     .fc-env {
       position: absolute;
       inset: 0;
+      pointer-events: none;
       transition: transform .9s cubic-bezier(.22, 1, .36, 1)
+    }
+
+    .fc-env * {
+      pointer-events: none
     }
 
     #fcCover.card-out .fc-env-pocket {
@@ -970,7 +977,31 @@
 <body>
   <script>if (!(window.WEDDING_CONFIG || {}).autoOpen) document.documentElement.classList.add('lock');</script>
   <div id="root">
-    <div id="fcCover" role="button" tabindex="0" aria-label="Tap to open the invitation">
+    <script>
+      window.__fcOpenCover = function () {
+        var cv = document.getElementById('fcCover');
+        if (!cv || cv.dataset.opened) return;
+        cv.dataset.opened = '1';
+        try {
+          var au = document.getElementById('invitation-audio');
+          if (au && au.paused) { var p = au.play(); if (p && p.catch) p.catch(function () {}); }
+        } catch (e) {}
+        cv.classList.add('opening');
+        setTimeout(function () { cv.classList.add('flap-back'); }, 780);
+        setTimeout(function () { cv.classList.add('card-out'); }, 850);
+        setTimeout(function () {
+          cv.classList.add('fade');
+          document.documentElement.classList.remove('lock');
+          var h = document.getElementById('fcHero');
+          if (h) h.classList.add('go');
+          var m = document.getElementById('fcMus');
+          if (m) m.classList.add('on');
+          document.querySelectorAll('.rv').forEach(function (el) { el.classList.add('in'); });
+          setTimeout(function () { if (cv.parentNode) cv.parentNode.removeChild(cv); }, 1150);
+        }, 2650);
+      };
+    </script>
+    <div id="fcCover" role="button" tabindex="0" aria-label="Tap to open the invitation" onclick="window.__fcOpenCover && window.__fcOpenCover()" ontouchend="if(event.cancelable)event.preventDefault();window.__fcOpenCover && window.__fcOpenCover()">
       <div class="fc-env">
         <div class="fc-env-inside"></div>
         <div class="fc-env-card" aria-hidden="true">
@@ -1066,4 +1097,6 @@
           <p class="text-xs md:text-sm tracking-[0.5em] uppercase text-white/80 mb-6 font-body ha" style="--d:.2s"
             data-elem-id="fc2">We're getting married</p>
           <h1 class="mb-4 ha" style="--d:.4s;--y:30px;--t:1s"><span
-  
+              class="font-script text-5xl md:text-7xl lg:text-8xl text-white block leading-tight drop-shadow-lg"
+              data-f="name1" data-elem-id="fc3">Mohamed</span><span
+       
